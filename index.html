@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Приглашение ✨</title>
+  <meta name="description" content="Небольшое приглашение на вечер папье-маше." />
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#121a33;
+      --card: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --accent:#ffcc7a;
+      --radius: 22px;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      min-height:100vh;
+      background:
+        radial-gradient(900px 700px at 20% 10%, rgba(255,204,122,.18), transparent 55%),
+        radial-gradient(900px 700px at 80% 20%, rgba(169,199,255,.18), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .wrap{ max-width: 980px; margin: 0 auto; padding: 28px 18px 50px; }
+    .top{
+      display:grid; gap:18px;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: stretch;
+    }
+    @media (max-width: 860px){ .top{ grid-template-columns: 1fr; } }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero{ padding: 28px 22px 24px; }
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.07);
+      color:var(--muted);
+      font-size: 13px;
+      letter-spacing:.2px;
+    }
+    .title{
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 3.4vw, 44px);
+      line-height:1.05;
+      letter-spacing:-.5px;
+    }
+    .title .glow{ color: var(--accent); text-shadow: 0 0 18px rgba(255,204,122,.25); }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.45;
+      max-width: 58ch;
+    }
+
+    .ctaRow{
+      margin-top: 18px;
+      display:flex; flex-wrap:wrap;
+      gap: 12px; align-items:center;
+    }
+    .btn{
+      border:0; cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 650;
+      font-size: 15px;
+      letter-spacing:.2px;
+      transition: transform .15s ease, filter .15s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      text-decoration:none;
+      user-select:none;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btnPrimary{
+      background: linear-gradient(135deg, rgba(255,204,122,.95), rgba(255,150,120,.95));
+      color:#1b1220;
+      filter: drop-shadow(0 12px 24px rgba(255,180,120,.18));
+    }
+    .btnGhost{
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.16);
+    }
+    .small{ color: var(--muted); font-size: 13px; }
+
+    .side{ padding: 18px; display:grid; gap: 14px; }
+    .info{
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .info h3{
+      margin:0 0 8px;
+      font-size: 14px;
+      color: rgba(255,255,255,.86);
+      letter-spacing:.2px;
+      font-weight: 700;
+      display:flex; align-items:center; gap:8px;
+    }
+    .info p{ margin:0; color:var(--muted); line-height:1.45; }
+    .kv{
+      display:grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px 12px;
+      margin-top: 10px;
+      align-items:start;
+      font-size: 14px;
+    }
+    .k{ color: rgba(255,255,255,.78); }
+    .v{ color: rgba(255,255,255,.92); }
+
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 860px){ .grid{ grid-template-columns: 1fr; } }
+
+    .tile{
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      position:relative;
+      overflow:hidden;
+    }
+    .tile::before{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background: radial-gradient(220px 220px at 20% 20%, rgba(169,199,255,.18), transparent 60%),
+                  radial-gradient(220px 220px at 80% 10%, rgba(255,204,122,.16), transparent 55%);
+      filter: blur(6px);
+      opacity:.9;
+    }
+    .tile > *{ position:relative; }
+    .tile h4{ margin:0 0 8px; font-size: 16px; letter-spacing:.2px; }
+    .tile p{ margin:0; color: var(--muted); line-height:1.45; font-size: 14px; }
+
+    .footer{
+      margin-top: 18px;
+      text-align:center;
+      color: rgba(255,255,255,.60);
+      font-size: 12px;
+    }
+
+    .spark{
+      position:absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.22);
+      box-shadow: 0 0 18px rgba(255,255,255,.18);
+      animation: float 7s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes float{
+      0%,100%{ transform: translateY(0) translateX(0); opacity:.35; }
+      50%{ transform: translateY(-22px) translateX(10px); opacity:.65; }
+    }
+    .spark.s1{ top:18px; right:22px; animation-duration: 8s; }
+    .spark.s2{ top:90px; right:70px; animation-duration: 10s; }
+    .spark.s3{ bottom:22px; left:28px; animation-duration: 9s; }
+    .spark.s4{ bottom:90px; left:80px; animation-duration: 11s; }
+
+    .timer{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tbox{
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      text-align:center;
+    }
+    .tbox .num{
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing:.2px;
+      color: rgba(255,255,255,.92);
+    }
+    .tbox .lab{
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(255,255,255,.60);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <script>
+      // НАСТРОЙКИ ПОД ТЕБЯ
+      const INV = {
+        toName: "Нася",
+        fromName: "@Zah1dace",
+        dateText: "Четверг, 12 февраля",
+        timeText: "17:00",
+        placeText: "У нас дома",
+        dressCode: "Удобная одежда, которую не жалко",
+        messengerLink: "https://t.me/Zah1dace",
+        messengerText: "Я приду 💛",
+        // Таймер (локальное время устройства): YYYY-MM-DDTHH:MM:SS
+        startISO: "2026-02-12T17:00:00"
+      };
+    </script>
+
+    <div class="top">
+      <section class="card hero">
+        <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div><div class="spark s4"></div>
+
+        <div class="badge">✨ мини-свидание • уютно • своими руками</div>
+
+        <h1 class="title">
+          <span class="glow" id="toName"></span>, приглашаю тебя<br/>
+          на вечер <span class="glow">папье-маше</span>
+        </h1>
+
+        <p class="subtitle">
+          Сделаем две небольшие штуки своими руками: картонную “картину” и одну форму из папье-маше
+          (форму выберем вместе). Будет тепло, спокойно и красиво.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn btnPrimary" id="rsvpBtn" href="#" target="_blank" rel="noopener">
+            ✅ <span>Я приду</span>
+          </a>
+          <button class="btn btnGhost" id="copyBtn" type="button">
+            🔗 <span>Скопировать ссылку</span>
+          </button>
+          <span class="small" id="fromName"></span>
+        </div>
+      </section>
+
+      <aside class="card side">
+        <div class="info">
+          <h3>📍 Детали</h3>
+          <div class="kv">
+            <div class="k">Дата</div><div class="v" id="dateText"></div>
+            <div class="k">Время</div><div class="v" id="timeText"></div>
+            <div class="k">Где</div><div class="v" id="placeText"></div>
+            <div class="k">Дресс-код</div><div class="v" id="dressCode"></div>
+          </div>
+        </div>
+
+        <div class="info">
+          <h3>⏳ До начала</h3>
+          <div class="timer" aria-label="Таймер до встречи">
+            <div class="tbox"><div class="num" id="dd">—</div><div class="lab">дней</div></div>
+            <div class="tbox"><div class="num" id="hh">—</div><div class="lab">часов</div></div>
+            <div class="tbox"><div class="num" id="mm">—</div><div class="lab">минут</div></div>
+            <div class="tbox"><div class="num" id="ss">—</div><div class="lab">секунд</div></div>
+          </div>
+          <p class="small" style="margin-top:10px;color:rgba(255,255,255,.62)">
+            Если захочешь — сделаем это под музыку и с какао ☕
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="grid">
+      <div class="tile">
+        <h4>🧻 Что будем делать</h4>
+        <p>
+          1) “Картину” из картона — объёмные слои + подпись даты.<br/>
+          2) Форму из папье-маше — выберем вместе.
+        </p>
+      </div>
+
+      <div class="tile">
+        <h4>🧰 Что используем</h4>
+        <p>
+          Картон, клей, туалетная бумага и краски.
+        </p>
+      </div>
+
+      <div class="tile">
+        <h4>🕯️ В конце</h4>
+        <p>
+          Сделаем фото результата, подпишем дату — и оставим “тайную записку”.<br/>
+          А потом покажем её друг другу <b>через 30 минут</b> после того, как всё закончим.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer">
+      Сделано руками и с заботой ✨
+    </div>
+  </div>
+
+  <script>
+    const qs = (id) => document.getElementById(id);
+    qs("toName").textContent = INV.toName;
+    qs("fromName").textContent = "— " + INV.fromName;
+    qs("dateText").textContent = INV.dateText;
+    qs("timeText").textContent = INV.timeText;
+    qs("placeText").textContent = INV.placeText;
+    qs("dressCode").textContent = INV.dressCode;
+
+    // RSVP link (try to prefill message)
+    const msg = encodeURIComponent(INV.messengerText);
+    let link = INV.messengerLink;
+    if (link.includes("t.me/") && !link.includes("?")) link += "?text=" + msg;
+    if (link.includes("wa.me/") && !link.includes("?")) link += "?text=" + msg;
+    qs("rsvpBtn").href = link;
+
+    // Copy current URL
+    qs("copyBtn").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(window.location.href);
+        qs("copyBtn").innerHTML = "✅ <span>Ссылка скопирована</span>";
+        setTimeout(()=> qs("copyBtn").innerHTML = "🔗 <span>Скопировать ссылку</span>", 1700);
+      }catch(e){
+        alert("Не получилось скопировать автоматически. Скопируй адрес из строки браузера 🙂");
+      }
+    });
+
+    // Timer
+    const target = new Date(INV.startISO).getTime();
+    function tick(){
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const s = Math.floor(diff/1000);
+      const days = Math.floor(s / 86400);
+      const hrs  = Math.floor((s % 86400) / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+
+      qs("dd").textContent = String(days);
+      qs("hh").textContent = String(hrs).padStart(2,"0");
+      qs("mm").textContent = String(mins).padStart(2,"0");
+      qs("ss").textContent = String(secs).padStart(2,"0");
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
